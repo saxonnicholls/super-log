@@ -21,15 +21,14 @@ set(TS_MOVEABLES_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../TSMoveables"
 # happened to be that day - so a break upstream would land on a stranger's
 # first clone and look like a fault in super-log. Keep this in step with
 # TS_MOVEABLES_TAG in .github/workflows/ci.yml; bump both deliberately.
-# 572b050 (ts-moveables main: "third_party: bump core v0.8.0 -> v0.9.0"; its
-# third_party/core gitlink is core 4de5a8c = core v0.9.0). super-log pins
-# ts-moveables, which vendors snicholls-core and re-exports its include
-# directory, so moving this SHA is how core v0.9.0 reaches super-log - no other
-# CMake change is needed. Pinned as the commit, not a tag - a tag can be moved
-# or deleted, a commit cannot; 572b050 is main, one commit above the v1.7.0 tag
-# (which predates the core v0.9.0 bump).
-set(TS_MOVEABLES_GIT_TAG "572b050fe865f99e06a7a787bca87ea187e56e75"
-    CACHE STRING "ts-moveables tag/SHA for the FetchContent fallback (core v0.9.0)")
+# e62c07f = ts-moveables v1.12.1, whose third_party/core gitlink is core
+# fc3c9e5 = core v0.28.0. super-log pins ts-moveables, which vendors
+# snicholls-core and re-exports its include directory, so moving this SHA is
+# how core v0.28.0 reaches super-log - no other CMake change is needed. Pinned
+# as the tagged commit, not the tag name - a tag can be moved or deleted, a
+# commit cannot.
+set(TS_MOVEABLES_GIT_TAG "e62c07f4f1fcb9b55fffb1f9b55b53e96e2ba1b2"
+    CACHE STRING "ts-moveables tag/SHA for the FetchContent fallback (v1.12.1, core v0.28.0)")
 
 set(TS_MOVEABLES_BUILD_TESTS OFF CACHE BOOL "" FORCE)
 if(EXISTS "${TS_MOVEABLES_DIR}/CMakeLists.txt")

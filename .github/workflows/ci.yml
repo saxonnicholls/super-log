@@ -18,7 +18,7 @@ on:
   pull_request:
 
 env:
-  TS_MOVEABLES_TAG: 572b050fe865f99e06a7a787bca87ea187e56e75  # ts-moveables main carrying core v0.9.0 (its third_party/core gitlink = 4de5a8c)
+  TS_MOVEABLES_TAG: e62c07f4f1fcb9b55fffb1f9b55b53e96e2ba1b2  # ts-moveables v1.12.1, carrying core v0.28.0 (its third_party/core gitlink = fc3c9e5)
 
 jobs:
   cpp-linux:
