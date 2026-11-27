@@ -5,6 +5,17 @@ not, because that distinction matters more than the feature list.
 
 ## Unreleased
 
+## 0.5.3 — 2026-11-27
+
+**ts-moveables v1.12.1, carrying core v0.28.0.** The ts-moveables pin moves
+from 572b050 (core v0.9.0) to e62c07f, the v1.12.1 tag, whose vendored core is
+v0.28.0; `TS_MOVEABLES_GIT_TAG` in CMakeLists.txt and `TS_MOVEABLES_TAG` in
+ci.yml move in step. Nothing super-log uses needed a change. VERIFIED on macOS
+against the fetched pin (not the sibling checkout), with `-Werror`: the
+DEVELOPMENT build of the hub, the imgui viewer and the SDK; the PRODUCTION
+inert-shell compile test (exit 0, dropped 0); and the mode guards that reject
+neither and both. NOT run here: `scripts/smoke.sh` and the Ubuntu build.
+
 **A CUDA tailer: `superlog-cuda`.** A CUDA program's faults, device output and
 kernel timings on `cuda.<app>`, built for debugging `snicholls-gpu` on the GPU
 box over ssh. It links no CUDA and installs nothing — it wraps or tails the
